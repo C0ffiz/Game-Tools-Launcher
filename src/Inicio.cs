@@ -11,8 +11,8 @@ using System; using System.Diagnostics; using System.Drawing; using System.IO; u
 [assembly: System.Reflection.AssemblyProduct("Game Tools Launcher")]
 [assembly: System.Reflection.AssemblyDescription("Game Tools Launcher (GTL)")]
 [assembly: System.Reflection.AssemblyCopyright("GPL-3.0")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
 
 // O .exe pode ficar em qualquer pasta; tudo o que o programa guarda fica em %LOCALAPPDATA%\GameToolsLauncher.
 static class Pastas {

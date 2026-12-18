@@ -52,21 +52,26 @@ class Lol {
     if (!Motor.Aberto("LeagueClient")) { Inicio.AbrirJogo(null, "lol"); return; }
     ThreadPool.QueueUserWorkItem(_ => { bool ux = Motor.Aberto("LeagueClientUx"); Lcu.Chamar("POST", ux ? "/riotclient/ux-show" : "/riotclient/launch-ux"); if (ux) { Thread.Sleep(300); Inicio.Ui(() => Frente.Trazer(Frente.Janela("LeagueClientUx"))); } else TrazerQuandoAbrir(); });
   }
-  // A interface do LoL nasce atras das outras janelas (quem a abre e o Riot Client, sem o clique do usuario):
-  // assim que ela aparece, vem para a frente; confere de novo logo depois, porque o Riot Client ainda pode passar na frente.
+  // A interface do LoL nasce escondida (com a pagina minima, nada pede para ela aparecer) e, quando aparece, fica atras das
+  // outras janelas (quem a abre e o Riot Client, sem o clique do usuario). Depois que a conta entra, pede para ela aparecer
+  // e a traz para a frente; confere de novo logo depois, porque o Riot Client ainda pode passar na frente.
   static int esperaFrente;
   void TrazerQuandoAbrir() {
     int eu = Interlocked.Increment(ref esperaFrente);
     ThreadPool.QueueUserWorkItem(_ => {
-      var s = Stopwatch.StartNew(); IntPtr h = IntPtr.Zero;
-      while (s.Elapsed.TotalMinutes < 5 && eu == esperaFrente) { h = Frente.Janela("LeagueClientUx"); if (h != IntPtr.Zero) break; Thread.Sleep(400); }
+      var s = Stopwatch.StartNew(); IntPtr h = IntPtr.Zero; DateTime pediuEm = DateTime.MinValue; int pedidos = 0;
+      while (s.Elapsed.TotalMinutes < 5 && eu == esperaFrente) {
+        h = Frente.Janela("LeagueClientUx"); if (h != IntPtr.Zero) break;
+        if (logado && pedidos < 3 && (DateTime.Now - pediuEm).TotalSeconds > 8 && Motor.Aberto("LeagueClientUx")) { pedidos++; pediuEm = DateTime.Now; var r = Lcu.Chamar("POST", "/riotclient/ux-show"); Diario.Nota("interface do LoL escondida: pedi para mostrar ({0})", r.Codigo); }
+        Thread.Sleep(400);
+      }
       for (int i = 0; i < 3 && h != IntPtr.Zero && eu == esperaFrente; i++) {
         if (!Frente.NaFrente(h)) { var x = h; bool ok = false; var feito = new ManualResetEvent(false); Inicio.Ui(() => { try { ok = Frente.Trazer(x); } finally { feito.Set(); } }); feito.WaitOne(3000); Diario.Nota(ok ? "interface do LoL trazida para a frente" : "a interface do LoL nao veio para a frente"); }
         Thread.Sleep(2500); h = Frente.Janela("LeagueClientUx");
       }
     });
   }
-  void ReiniciarLol(string t) { reiniciando = true; Balao(t, null, false); TrazerQuandoAbrir(); ThreadPool.QueueUserWorkItem(_ => { string m = Motor.Reiniciar(); Inicio.Ui(() => { reiniciando = false; semLol = DateTime.MinValue; if (m != null) Balao(m, null, true); }); }); }
+  void ReiniciarLol(string t) { reiniciando = true; Balao(t, null, false); ThreadPool.QueueUserWorkItem(_ => { string m = Motor.Reiniciar(); if (m == null) TrazerQuandoAbrir(); Inicio.Ui(() => { reiniciando = false; semLol = DateTime.MinValue; if (m != null) Balao(m, null, true); }); }); }
 
   // Fecha o client (e a partida, se houver), avisando o que isso significa na fase em que voce esta.
   void FecharLol() {
