@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'Tags must look like v1.2.3' }
+          $f = 'src/Inicio.cs'
+          (Get-Content $f -Raw) -replace 'Version\("[\d.]+"\)', "Version(`"$v.0`")" | Set-Content $f -NoNewline -Encoding utf8
+
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash bin/GameToolsLauncher.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  GameToolsLauncher.exe" | Set-Content bin/GameToolsLauncher.exe.sha256 -Encoding ascii
+          Get-Content bin/GameToolsLauncher.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameToolsLauncher
+          path: |
+            bin/GameToolsLauncher.exe
+            bin/GameToolsLauncher.exe.sha256
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: .github/release-notes.md
+          generate_release_notes: true
+          files: |
+            bin/GameToolsLauncher.exe
+            bin/GameToolsLauncher.exe.sha256

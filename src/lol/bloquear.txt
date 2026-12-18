@@ -1,0 +1,17 @@
+# Arquivos que a interface nao deve nem pedir. Um trecho de endereco por linha.
+/fe/lol-store/rcp-fe-
+/fe/lol-yourshop/rcp-fe-
+/fe/lol-tft/rcp-fe-
+/fe/lol-tft-troves/rcp-fe-
+/fe/lol-clash/rcp-fe-
+/fe/lol-esports-spectate/rcp-fe-
+/fe/lol-highlights/rcp-fe-
+/fe/lol-new-player-experience/rcp-fe-
+/fe/lol-event-hub/rcp-fe-
+/fe/lol-jade/rcp-fe-
+cmsassets.rgpub.io
+# imagens e recursos de telas retiradas (TFT) que a navegacao baixava a toa
+/fe/lol-navigation/images/tft-
+/fe/lol-navigation/images/full-launch-
+/GameModeAssets/TFT/
+/UX/TFT/
