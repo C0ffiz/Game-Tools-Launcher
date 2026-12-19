@@ -35,7 +35,7 @@ Baixe o `GameToolsLauncher.exe` na [versão mais recente](https://github.com/C0f
 - **Resolução**: troca para resoluções esticadas na frequência nativa do monitor; criar resoluções novas pede placa NVIDIA (com outras placas, use as que o Windows já oferece).
 - **Medir a rede ao vivo**: ping até o roteador e até a internet, para achar o melhor lugar do roteador ou do PC.
 - **League of Legends**: abrir, mostrar, reiniciar e fechar; o client vem para a frente ao abrir; o ícone da bandeja mostra o ícone do LoL na cor da fase (amarelo abrindo ou na fila, azul no menu, verde em partida). *Client leve* opcional (veja abaixo).
-- **VALORANT**: abrir, reiniciar e fechar; vídeos do menu personalizados; o ícone da bandeja mostra o ícone do VALORANT na cor do estado do modo jogo.
+- **VALORANT**: abrir, reiniciar e fechar; vídeos do menu personalizados (a galeria já vem com 7 vídeos feitos para o projeto, em `assets/galeria`, baixados uma vez em segundo plano); o ícone da bandeja mostra o ícone do VALORANT na cor do estado do modo jogo.
 
 ## Observações
 

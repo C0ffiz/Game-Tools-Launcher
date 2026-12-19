@@ -35,7 +35,7 @@ Get `GameToolsLauncher.exe` from the [latest release](https://github.com/C0ffiz/
 - **Resolution**: switch to stretched resolutions at the monitor's native refresh rate; creating new ones needs an NVIDIA card (other cards can use the resolutions Windows already offers).
 - **Live network meter**: ping to your router and to the internet, to find the best spot for the router or the PC.
 - **League of Legends**: open, show, restart and close; the client comes to the front when it opens; the tray icon shows the LoL icon in the color of the phase (yellow opening or in queue, blue in the menu, green in game). Optional *light client* (see below).
-- **VALORANT**: open, restart and close; custom menu videos; the tray icon shows the VALORANT icon in the color of the game-mode state.
+- **VALORANT**: open, restart and close; custom menu videos (the gallery comes with 7 videos made for the project, in `assets/galeria`, downloaded once in the background); the tray icon shows the VALORANT icon in the color of the game-mode state.
 
 ## Notes
 

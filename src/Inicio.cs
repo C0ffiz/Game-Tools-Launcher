@@ -11,8 +11,8 @@ using System; using System.Diagnostics; using System.Drawing; using System.IO; u
 [assembly: System.Reflection.AssemblyProduct("Game Tools Launcher")]
 [assembly: System.Reflection.AssemblyDescription("Game Tools Launcher (GTL)")]
 [assembly: System.Reflection.AssemblyCopyright("GPL-3.0")]
-[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.2.0")]
 
 // O .exe pode ficar em qualquer pasta; tudo o que o programa guarda fica em %LOCALAPPDATA%\GameToolsLauncher.
 static class Pastas {
@@ -76,7 +76,7 @@ static class Inicio {
   static void Iniciar(string pedido) {
     Icone = new NotifyIcon { Icon = Icones.Bandeja, Text = Nome };
     lol = new Lol(); ModoJogo.Preparar();
-    MontarMenu(); L.Mudou += MontarMenu; ThreadPool.QueueUserWorkItem(_ => { Jogos.PrepararExes(); Leve.Extrair(); });
+    MontarMenu(); L.Mudou += MontarMenu; ThreadPool.QueueUserWorkItem(_ => { Jogos.PrepararExes(); Leve.Extrair(); if (VideosMenu.Filmes != null) Galeria.BaixarPadrao(); }); // a galeria so serve com o VALORANT instalado
     Icone.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) janela.Alternar(); };
     Icone.BalloonTipClicked += (s, e) => { var x = aoClicarBalao; aoClicarBalao = null; if (x != null) x(); };
     Icone.Visible = true;

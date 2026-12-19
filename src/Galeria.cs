@@ -7,6 +7,27 @@ static class Galeria
     const string Minhas = "Minhas"; static string bib; public static Action<string> Log = delegate { };
     static readonly Color azul = Color.FromArgb(0, 103, 192), claro = Color.FromArgb(246, 246, 247);
     public static void Iniciar(string pasta) { bib = Path.Combine(pasta, "biblioteca"); }
+    // Videos que vem na galeria por padrao (feitos por codigo para o projeto; ficam em assets/galeria no GitHub).
+    // Baixados uma vez, em segundo plano; um video padrao que voce apagar nao volta (padrao.txt guarda os ja trazidos).
+    static readonly string[] padrao = { "Anime/Céu de verão", "Armas/Projeto técnico", "Arte 3D/Grade neon", "Cores/Preto e cinza - luzes", "Cores/Preto e cinza - ondas", "Cultura chinesa/Lanternas", "Cultura japonesa/Torii e pétalas" };
+    const string Origem = "https://raw.githubusercontent.com/C0ffiz/Game-Tools-Launcher/main/assets/galeria/";
+    public static void BaixarPadrao()
+    {
+        if (bib == null) return; var marca = Path.Combine(bib, "padrao.txt"); var feitos = new HashSet<string>(); try { if (File.Exists(marca)) foreach (var l in File.ReadAllLines(marca)) feitos.Add(l.Trim()); } catch { }
+        try { System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12; } catch { }
+        foreach (var v in padrao)
+        {
+            if (feitos.Contains(v)) continue; var destino = Path.Combine(bib, v.Replace('/', '\\'));
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(destino));
+                foreach (var ext in new[] { ".mp4", ".jpg" }) { var f = destino + ext; if (File.Exists(f)) continue; var tmp = f + ".baixando";
+                    using (var w = new System.Net.WebClient()) w.DownloadFile(Origem + string.Join("/", v.Split('/').Select(Uri.EscapeDataString).ToArray()) + ext, tmp); File.Move(tmp, f); }
+                feitos.Add(v); File.AppendAllText(marca, v + "\r\n"); Log("galeria: video padrao " + v);
+            }
+            catch (Exception e) { Log("galeria: nao baixou " + v + " (" + e.Message + ")"); try { foreach (var t in Directory.GetFiles(Path.GetDirectoryName(destino), "*.baixando")) File.Delete(t); } catch { } return; }
+        }
+    }
     public static List<string> Arquivos(string cat) { if (!Directory.Exists(bib)) return new List<string>(); return Directory.GetDirectories(bib).Where(d => cat == null || Path.GetFileName(d) == cat).OrderBy(d => Path.GetFileName(d) == Minhas ? "" : Path.GetFileName(d), StringComparer.CurrentCultureIgnoreCase).SelectMany(d => Directory.GetFiles(d, "*.mp4").OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase)).ToList(); }
     static string Credito(string f)
     {
